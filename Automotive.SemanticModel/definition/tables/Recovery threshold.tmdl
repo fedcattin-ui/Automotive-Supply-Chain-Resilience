@@ -1,0 +1,19 @@
+table 'Recovery threshold'
+	lineageTag: f47ca8fe-f159-4849-9789-8ca8739f4167
+
+	column 'Recovery threshold days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 644326b5-a89b-4974-a702-2136230f4738
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Recovery threshold' = calculated
+		mode: import
+		source = GENERATESERIES(0,365,1)
+

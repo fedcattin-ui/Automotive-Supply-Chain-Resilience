@@ -1,0 +1,16 @@
+relationship 5ea1759b-a5f1-4e55-b274-94253f152a68
+	fromColumn: Imports.Date
+	toColumn: Calendar.Date
+
+relationship 31b20c5d-b199-4db9-bab0-662eb7e4f1db
+	fromColumn: Imports.Region
+	toColumn: Region.Region
+
+relationship 42d9185c-5f2c-4b30-b887-f0e17bf7e8b9
+	fromColumn: Disruptions.supplier_region
+	toColumn: Region.Region
+
+relationship ca4fe8b3-9939-42da-8bf7-43ab18f5572a
+	fromColumn: Imports.CountryKey
+	toColumn: Country.CountryKey
+

@@ -1,0 +1,13 @@
+table Region
+	lineageTag: 8399d766-c8d8-4213-bf6b-430e1e373d4c
+
+	column Region
+		dataType: string
+		lineageTag: 0e3a514c-0d3f-4b97-b8ff-8927574b0d9e
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Region = m
+		mode: import
+		source = #table(type table [Region=text],{{"Europe"},{"Asia-Pacific"},{"North America"},{"South America"},{"Africa/Middle East"},{"Unallocated"}})
+

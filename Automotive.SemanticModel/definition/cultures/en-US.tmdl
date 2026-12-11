@@ -1,0 +1,302 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "imports.import_value_eur": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Import value EUR"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Imports (EUR)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.import_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Import share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "National share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.share_change_vs_2019_pp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Share change vs 2019 pp"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Δ vs 2019 (pp)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.median_recovery_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Median recovery days"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "imports.recovery_difference_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Recovery difference days"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Δ median (days)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.loss_difference_usd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Loss difference USD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Δ loss (USD)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.events_without_backup": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Events without backup"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "N no backup": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.events_with_backup": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Events with backup"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "N with backup": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.latest_import_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Latest import share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2025 share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.median_recovery_without_backup": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Median recovery without backup"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "No backup (days)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.median_recovery_with_backup": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Median recovery with backup"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "With backup (days)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.review_priority": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Review priority"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "disruptions.disruption_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Disruptions",
+			          "ConceptualProperty": "disruption_type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cause": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "disruptions.disruption_severity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Disruptions",
+			          "ConceptualProperty": "disruption_severity"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Severity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "imports.median_simulated_loss_usd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Imports",
+			          "ConceptualProperty": "Median simulated loss USD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Simulated loss USD": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

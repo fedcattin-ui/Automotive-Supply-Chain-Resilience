@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Country", "Imports", "Disruptions", "Calendar", "Region"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Country
+ref table Imports
+ref table Disruptions
+ref table Calendar
+ref table Region
+ref table 'Recovery threshold'
+ref table 'Recovery metric'
+
+ref cultureInfo en-US
+

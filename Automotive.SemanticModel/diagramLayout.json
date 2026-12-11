@@ -1,0 +1,106 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 97,
+        "y": 30
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.15519453699176,
+            "y": 167.959714156794
+          },
+          "nodeIndex": "Imports",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 134.72644355410876,
+            "y": 521.01141722982231
+          },
+          "nodeIndex": "Calendar",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Country",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 618.619014354709,
+            "y": 138.37096661739781
+          },
+          "nodeIndex": "Disruptions",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 852.61901435470884,
+            "y": 297.50570861491116
+          },
+          "nodeIndex": "Recovery metric",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1136.6190143547087,
+            "y": 273.50570861491116
+          },
+          "nodeIndex": "Recovery threshold",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 505.58161216586637,
+            "y": 519.243672293147
+          },
+          "nodeIndex": "Region",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "Tutte le tabelle",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Tutte le tabelle",
+  "defaultDiagram": "Tutte le tabelle"
+}

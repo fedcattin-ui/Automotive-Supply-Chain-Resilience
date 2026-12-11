@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p6",
+  "displayName": "Regional Detail",
+  "displayOption": "FitToPage",
+  "height": 800,
+  "width": 1440,
+  "pageBinding": {
+    "name": "RegionalDetail",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Region",
+        "boundFilter": "regionalDrillthrough"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Drillthrough"
+}

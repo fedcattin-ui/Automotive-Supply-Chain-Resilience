@@ -1,0 +1,134 @@
+table Disruptions
+	lineageTag: c0d82975-f185-4f5a-979a-7e61b72a59e8
+
+	column disruption_id
+		dataType: string
+		lineageTag: ccde501f-fb16-4529-af85-bc0257b2ed71
+		summarizeBy: none
+		sourceColumn: disruption_id
+
+	column disruption_type
+		dataType: string
+		lineageTag: 61c9c6ee-6deb-4712-bc78-22f354d96c71
+		summarizeBy: none
+		sourceColumn: disruption_type
+
+	column industry
+		dataType: string
+		isHidden
+		lineageTag: 5c8295ad-13a8-4a7c-b48a-0cdbaf35f87a
+		summarizeBy: none
+		sourceColumn: industry
+
+	column supplier_tier
+		dataType: int64
+		lineageTag: b4240e42-adf4-41bd-b2f5-5dc342a51632
+		summarizeBy: none
+		sourceColumn: supplier_tier
+
+	column supplier_region
+		dataType: string
+		isHidden
+		lineageTag: baea8fc7-c9bd-42f4-971d-fdb4ec7a14f4
+		summarizeBy: none
+		sourceColumn: supplier_region
+
+	column supplier_size
+		dataType: string
+		isHidden
+		lineageTag: a9e1f973-f397-46bb-9869-35a6b1a8349e
+		summarizeBy: none
+		sourceColumn: supplier_size
+
+	column has_backup_supplier
+		dataType: boolean
+		isHidden
+		lineageTag: eb3874a3-96e0-4c33-8251-ce4e6a89380f
+		summarizeBy: none
+		sourceColumn: has_backup_supplier
+
+	column disruption_severity
+		dataType: int64
+		lineageTag: 1ebb6e23-074a-409e-bffb-d7d3673d685e
+		summarizeBy: none
+		sourceColumn: disruption_severity
+
+	column production_impact_pct
+		dataType: double
+		lineageTag: 2d63b51c-e9ec-4e60-b161-0c82766db07b
+		summarizeBy: none
+		sourceColumn: production_impact_pct
+
+	column revenue_loss_usd
+		dataType: double
+		lineageTag: c56c6196-23a4-4e0d-9d13-22d4e825afef
+		summarizeBy: none
+		sourceColumn: revenue_loss_usd
+
+	column response_type
+		dataType: string
+		isHidden
+		lineageTag: 4ad2f6a8-c935-487a-ba62-706306217e7f
+		summarizeBy: none
+		sourceColumn: response_type
+
+	column response_time_days
+		dataType: int64
+		isHidden
+		lineageTag: 1bb1ef12-dc70-4c2e-a300-97ee8ec236e2
+		summarizeBy: none
+		sourceColumn: response_time_days
+
+	column partial_recovery_days
+		dataType: int64
+		isHidden
+		lineageTag: 99d7a710-4335-4d88-89c6-03a956da4da8
+		summarizeBy: none
+		sourceColumn: partial_recovery_days
+
+	column full_recovery_days
+		dataType: int64
+		lineageTag: 61046b2e-e6d1-4165-af3f-b96127809b4e
+		summarizeBy: none
+		sourceColumn: full_recovery_days
+
+	column permanent_supplier_change
+		dataType: boolean
+		isHidden
+		lineageTag: 805dec17-48fd-4f27-b5de-b8317ea31229
+		summarizeBy: none
+		sourceColumn: permanent_supplier_change
+
+	column Backup
+		dataType: string
+		lineageTag: 67575007-daf0-4301-bda3-2c871d5a939e
+		summarizeBy: none
+		sourceColumn: Backup
+
+	column 'Recovery bin start'
+		dataType: int64
+		lineageTag: e8ea7152-be0f-4de0-86e6-b9c722ce2097
+		summarizeBy: none
+		sourceColumn: Recovery bin start
+
+	column 'Recovery bin'
+		dataType: string
+		lineageTag: 6967ea4b-0a00-4686-a242-ba3487f32489
+		summarizeBy: none
+		sourceColumn: Recovery bin
+		sortByColumn: 'Recovery bin start'
+
+	partition Disruptions = m
+		mode: import
+		source =
+				let
+				 Source=Csv.Document(File.Contents("C:\Users\Federico\Desktop\archive (1)\supply_chain_disruption_recovery.csv"),[Delimiter=",",Columns=15,Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				 Headers=Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				 Automotive=Table.SelectRows(Headers,each [industry]="Automotive"),
+				 Types=Table.TransformColumnTypes(Automotive,{{"supplier_tier",Int64.Type},{"disruption_severity",Int64.Type},{"has_backup_supplier",type logical},{"full_recovery_days",Int64.Type},{"production_impact_pct",type number},{"revenue_loss_usd",type number},{"response_time_days",Int64.Type},{"partial_recovery_days",Int64.Type},{"permanent_supplier_change",type logical}},"en-US"),
+				 Backup=Table.AddColumn(Types,"Backup",each if [has_backup_supplier] then "With backup" else "Without backup",type text),
+				 Bin=Table.AddColumn(Backup,"Recovery bin start",each Number.IntegerDivide([full_recovery_days],30)*30,Int64.Type),
+				 Label=Table.AddColumn(Bin,"Recovery bin",each Text.From([Recovery bin start])&"–"&Text.From([Recovery bin start]+29),type text),
+				 Unique=if Table.RowCount(Label)<>Table.RowCount(Table.Distinct(Label,{"disruption_id"})) then error "Duplicate disruption_id" else Label
+				in Unique
+

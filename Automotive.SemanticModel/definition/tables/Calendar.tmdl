@@ -1,0 +1,35 @@
+table Calendar
+	lineageTag: 09035293-f912-4e38-a33f-400b51b4b6be
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 202548b5-afad-4519-b871-3dc74a0e8712
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: fa8cb554-cde7-4982-a7a1-12235375e0b7
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: int64
+		lineageTag: 06ada634-fe78-480d-9c9e-9d19e9951e80
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		lineageTag: 567c7a49-d356-45b3-b4b8-dee0b75f9cc2
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	partition Calendar = m
+		mode: import
+		source = let Start=#date(2019,1,1), End=#date(2025,12,31), Dates=Table.FromList(List.Dates(Start,Duration.Days(End-Start)+1,#duration(1,0,0,0)),Splitter.SplitByNothing(),{"Date"}), Typed=Table.TransformColumnTypes(Dates,{{"Date",type date}}), Years=Table.AddColumn(Typed,"Year",each Date.Year([Date]),Int64.Type), Months=Table.AddColumn(Years,"Month",each Date.Month([Date]),Int64.Type), YearMonth=Table.AddColumn(Months,"YearMonth",each Date.ToText([Date],"yyyy-MM"),type text) in YearMonth
+

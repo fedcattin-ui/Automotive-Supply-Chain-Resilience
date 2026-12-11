@@ -1,0 +1,36 @@
+table 'Recovery metric'
+	lineageTag: 85bb15ab-cc6a-4358-9d65-1c67cebda56e
+
+	column 'Recovery metric'
+		dataType: string
+		lineageTag: 9b1ea441-2316-47f4-8eae-1296d618c61c
+		sourceColumn: [Value1]
+		sortByColumn: 'Recovery metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Recovery metric Fields'
+
+	column 'Recovery metric Fields'
+		dataType: string
+		isHidden
+		lineageTag: b51f8711-7c16-4458-9624-fd2efa4ace1b
+		sourceColumn: [Value2]
+		sortByColumn: 'Recovery metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Recovery metric Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf75b199-e422-4e47-989d-a9d5d34c0449
+		sourceColumn: [Value3]
+
+	partition 'Recovery metric' = calculated
+		mode: import
+		source = {("Recovery days",NAMEOF('Imports'[Median recovery days]),0),("Simulated loss USD",NAMEOF('Imports'[Median simulated loss USD]),1)}
+

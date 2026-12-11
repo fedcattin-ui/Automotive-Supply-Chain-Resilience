@@ -1,0 +1,235 @@
+table Imports
+	lineageTag: 72f9eb39-b73c-45b2-8ebd-38f88c9231d0
+
+	measure 'Import value EUR' = SUM(Imports[ImportEUR])
+		formatString: € #,0
+		displayFolder: Observed imports
+		lineageTag: 6cdfd176-db59-4ae9-b972-908e7eba3b2b
+
+	measure 'National imports EUR' = CALCULATE([Import value EUR],REMOVEFILTERS(Country),REMOVEFILTERS(Region),REMOVEFILTERS(Imports[CountryKey]),REMOVEFILTERS(Imports[Region]))
+		formatString: € #,0
+		displayFolder: Observed imports
+		lineageTag: 5ea656c3-1601-4d4c-b765-03377606eef8
+
+	measure 'Import share' = DIVIDE([Import value EUR],[National imports EUR])
+		formatString: 0.0%
+		displayFolder: Observed imports
+		lineageTag: 4ae0fda7-fab2-4518-9ca7-ac9fa4b54e64
+
+	measure 'Previous year imports EUR' = CALCULATE([Import value EUR],DATEADD('Calendar'[Date],-1,YEAR))
+		formatString: € #,0
+		displayFolder: Observed imports
+		lineageTag: d2b5d0b7-8b46-4cc0-be7e-e9203b200d42
+
+	measure 'Import YoY' = VAR P=[Previous year imports EUR] RETURN IF(NOT ISBLANK(P),DIVIDE([Import value EUR]-P,P))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Observed imports
+		lineageTag: be50c8bb-f90d-40d9-adc4-555eeb9febfb
+
+	measure 'Share in 2019' = CALCULATE([Import share],REMOVEFILTERS('Calendar'),'Calendar'[Year]=2019)
+		formatString: 0.0%
+		displayFolder: Observed imports
+		lineageTag: 85c85f44-a727-4406-a121-df775a013cf9
+
+	measure 'Share change vs 2019 pp' = VAR B=[Share in 2019] RETURN IF(NOT ISBLANK(B),100*([Import share]-B))
+		formatString: +0.00 "pp";-0.00 "pp";0.00 "pp"
+		displayFolder: Observed imports
+		lineageTag: 6d88f664-099f-45ee-89e0-a5cb417803ab
+
+	measure 'Latest complete year' = 2025
+		formatString: 0
+		displayFolder: Observed imports
+		lineageTag: 58be1d13-f394-4d73-a224-8704a9bc184d
+
+	measure 'Latest imports EUR' = CALCULATE([Import value EUR],REMOVEFILTERS('Calendar'),'Calendar'[Year]=2025)
+		formatString: € #,0
+		displayFolder: Observed imports
+		lineageTag: 51727db0-2d03-40e5-8919-2e0c61448669
+
+	measure 'Latest import share' = CALCULATE([Import share],REMOVEFILTERS('Calendar'),'Calendar'[Year]=2025)
+		formatString: 0.0%
+		displayFolder: Observed imports
+		lineageTag: 0b149372-e54a-4b82-9f9f-16e323fa0022
+
+	measure 'Latest YoY' = CALCULATE([Import YoY],REMOVEFILTERS('Calendar'),'Calendar'[Year]=2025)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Observed imports
+		lineageTag: 6f965978-417f-44c3-8926-3457b5b579f1
+
+	measure 'Top three partner share' = VAR C=CALCULATETABLE(ADDCOLUMNS(VALUES(Country[CountryKey]),"Amount",[Import value EUR]),REMOVEFILTERS(Country),REMOVEFILTERS(Region)) RETURN DIVIDE(SUMX(TOPN(3,C,[Amount],DESC,Country[CountryKey],ASC),[Amount]),[National imports EUR])
+		formatString: 0.0%
+		displayFolder: Observed imports
+		lineageTag: d01ddcd9-0f15-4dd0-ba8c-ace6bd197175
+
+	measure 'Latest top three share' = CALCULATE([Top three partner share],REMOVEFILTERS('Calendar'),'Calendar'[Year]=2025)
+		formatString: 0.0%
+		displayFolder: Observed imports
+		lineageTag: 91948cb6-2492-4f06-b321-a3632995e8a9
+
+	measure 'Country rank' = RANKX(ALLSELECTED(Country[Country]),[Import value EUR],,DESC,Dense)
+		formatString: 0
+		displayFolder: Observed imports
+		lineageTag: 12fabf64-4120-4f05-92c2-b806f1254e56
+
+	measure 'Top ten country imports EUR' = IF([Country rank]<=10,[Import value EUR])
+		formatString: € #,0
+		displayFolder: Observed imports
+		lineageTag: 2e1c33fa-21bc-41c5-8747-203025cffcac
+
+	measure 'Latest top ten country imports EUR' = CALCULATE([Top ten country imports EUR],REMOVEFILTERS('Calendar'),'Calendar'[Year]=2025)
+		formatString: € #,0
+		displayFolder: Observed imports
+		lineageTag: ce835379-ec76-42fa-ab6e-2dd1379517e3
+
+	measure 'Simulated events' = COUNTROWS(Disruptions)
+		formatString: #,0
+		displayFolder: Simulated scenarios
+		lineageTag: 0b4ac2c3-4904-4b63-8973-561521e897a9
+
+	measure 'Median recovery days' = MEDIAN(Disruptions[full_recovery_days])
+		formatString: 0.0 "days"
+		displayFolder: Simulated scenarios
+		lineageTag: 37cb6d29-f2a6-4680-991d-19f9d063e173
+
+	measure 'P90 recovery days' = PERCENTILEX.INC(Disruptions,Disruptions[full_recovery_days],0.9)
+		formatString: 0.0 "days"
+		displayFolder: Simulated scenarios
+		lineageTag: 579b7eda-b1f2-40ae-b7ed-e552633fad30
+
+	measure 'Median simulated loss USD' = MEDIAN(Disruptions[revenue_loss_usd])
+		formatString: $ #,0
+		displayFolder: Simulated scenarios
+		lineageTag: 12d2ad57-fcc0-43d1-8162-b5a58fdb545a
+
+	measure 'Median production impact pct' = MEDIAN(Disruptions[production_impact_pct])
+		formatString: 0.0 "pct"
+		displayFolder: Simulated scenarios
+		lineageTag: b2a5bc2c-ea8a-41b8-b0b3-689cffe62ff4
+
+	measure 'Median recovery without backup' = CALCULATE([Median recovery days],REMOVEFILTERS(Disruptions[Backup]),Disruptions[has_backup_supplier]=FALSE())
+		formatString: 0.0 "days"
+		displayFolder: Simulated scenarios
+		lineageTag: bfb75a98-a18d-4464-bd99-601836bc9ea3
+
+	measure 'Median loss without backup' = CALCULATE([Median simulated loss USD],REMOVEFILTERS(Disruptions[Backup]),Disruptions[has_backup_supplier]=FALSE())
+		formatString: $ #,0
+		displayFolder: Simulated scenarios
+		lineageTag: 4556c2e0-6385-42e6-a5a1-45483e11e673
+
+	measure 'Events without backup' = CALCULATE([Simulated events],REMOVEFILTERS(Disruptions[Backup]),Disruptions[has_backup_supplier]=FALSE())
+		formatString: #,0
+		displayFolder: Simulated scenarios
+		lineageTag: b3c05cfe-6159-4b93-bfc4-01470b8022ea
+
+	measure 'Median recovery with backup' = CALCULATE([Median recovery days],REMOVEFILTERS(Disruptions[Backup]),Disruptions[has_backup_supplier]=TRUE())
+		formatString: 0.0 "days"
+		displayFolder: Simulated scenarios
+		lineageTag: 50f2fa29-5bfa-4678-9f5d-1aef96f93299
+
+	measure 'Median loss with backup' = CALCULATE([Median simulated loss USD],REMOVEFILTERS(Disruptions[Backup]),Disruptions[has_backup_supplier]=TRUE())
+		formatString: $ #,0
+		displayFolder: Simulated scenarios
+		lineageTag: 507b53da-10aa-47cd-96f3-a4bd8d0d1cf4
+
+	measure 'Events with backup' = CALCULATE([Simulated events],REMOVEFILTERS(Disruptions[Backup]),Disruptions[has_backup_supplier]=TRUE())
+		formatString: #,0
+		displayFolder: Simulated scenarios
+		lineageTag: ba4fa3fb-6e76-43cc-9e13-aecf7d6ea965
+
+	measure 'Recovery difference days' = IF([Events without backup]>0 && [Events with backup]>0,[Median recovery without backup]-[Median recovery with backup])
+		formatString: +0.0 "days";-0.0 "days";0.0 "days"
+		displayFolder: Simulated scenarios
+		lineageTag: a0f8c73f-fcbc-4340-bfdf-5c5a86eb7ee1
+
+	measure 'Loss difference USD' = IF([Events without backup]>0 && [Events with backup]>0,[Median loss without backup]-[Median loss with backup])
+		formatString: +$ #,0;-$ #,0;$ 0
+		displayFolder: Simulated scenarios
+		lineageTag: b980e868-a04a-4e85-aa10-150388cd2764
+
+	measure 'Recovery threshold value' = SELECTEDVALUE('Recovery threshold'[Recovery threshold days],60)
+		formatString: 0 "days"
+		displayFolder: Priority controls
+		lineageTag: 6d7bb3ea-5f11-4bb0-bf2a-8b09b7290971
+
+	measure 'Review priority' = IF([Events without backup]>0 && [Latest imports EUR]>0,IF([Median recovery without backup]>[Recovery threshold value],"Review alternative suppliers","Below recovery threshold"))
+		displayFolder: Priority controls
+		lineageTag: c339fa91-f376-42a2-9c1b-00ce9f7661f6
+
+	measure 'Review flag' = IF([Events without backup]>0 && [Latest imports EUR]>0 && [Median recovery without backup]>[Recovery threshold value],1,0)
+		formatString: 0
+		displayFolder: Priority controls
+		lineageTag: 736c6c70-ca61-4878-a469-edba1db923a5
+
+	measure 'Priority color' = IF([Review flag]=1,"#D97732","#9AA8BA")
+		displayFolder: Priority controls
+		lineageTag: ee5ea47d-db3e-4a08-9f47-8b6fe6d3ec6c
+
+	measure 'Heatmap color' = VAR D=[Median recovery days] RETURN SWITCH(TRUE(),ISBLANK(D),"#FFFFFF",D>=120,"#A64113",D>=90,"#DC7A38",D>=60,"#F2B17F","#FCE5D0")
+		displayFolder: Simulated scenarios
+		lineageTag: d3385b0a-6272-4af0-ac76-dfef68c7a495
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 992f15a6-9b4f-4cde-a01f-bdb9af9f5049
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		isHidden
+		lineageTag: 051d1673-38d3-4aa8-bd32-0cae53336004
+		summarizeBy: none
+		sourceColumn: Year
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		lineageTag: d21fa544-6fb4-47a0-9263-f5071ec46169
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column CountryKey
+		dataType: string
+		isHidden
+		lineageTag: 6460ad13-1f61-4ce2-a785-956393f14a5f
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: d12f938c-3873-4efe-8f6c-e5083f1928b6
+		summarizeBy: none
+		sourceColumn: Region
+
+	column ImportEUR
+		dataType: double
+		isHidden
+		formatString: € #,0
+		lineageTag: 7df9c2d1-96d3-4fad-937e-d435b7ab4bec
+		summarizeBy: none
+		sourceColumn: ImportEUR
+
+	partition Imports = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents("C:\Users\Federico\Desktop\51000-0012_1795296639958\51000-0012_1795296639958.csv"),[Delimiter=";",Columns=74,Encoding=65001,QuoteStyle=QuoteStyle.None]),
+				 DataRows = Table.SelectRows(Source, each (try Text.Length([Column1])=4 and Number.FromText([Column1])>=2019 and Number.FromText([Column1])<=2025 otherwise false)),
+				 Keep = Table.SelectColumns(DataRows,{"Column1","Column2","Column7","Column13","Column19","Column25","Column31","Column37","Column43","Column49","Column55","Column61","Column67","Column73"}),
+				 Rename = Table.RenameColumns(Keep,{{"Column1","Year"},{"Column2","CountryKey"},{"Column7","1"},{"Column13","2"},{"Column19","3"},{"Column25","4"},{"Column31","5"},{"Column37","6"},{"Column43","7"},{"Column49","8"},{"Column55","9"},{"Column61","10"},{"Column67","11"},{"Column73","12"}}),
+				 UnpivotMonths = Table.UnpivotOtherColumns(Rename,{"Year","CountryKey"},"MonthNumber","RawImport"),
+				 Types = Table.TransformColumnTypes(UnpivotMonths,{{"Year",Int64.Type},{"MonthNumber",Int64.Type}}),
+				 EUR = Table.AddColumn(Types,"ImportEUR", each if [RawImport]="-" or [RawImport]="" then null else Number.FromText([RawImport],"de-DE")*1000,type number),
+				 Dates = Table.AddColumn(EUR,"Date",each #date([Year],[MonthNumber],1),type date),
+				 Mapped = Table.NestedJoin(Dates,{"CountryKey"},Country,{"CountryKey"},"Mapping",JoinKind.LeftOuter),
+				 Expand = Table.ExpandTableColumn(Mapped,"Mapping",{"Region"},{"Region"}),
+				 CheckMapping = if Table.RowCount(Table.SelectRows(Expand,each [Region]=null))>0 then error "Unmapped partner country" else Expand,
+				 CheckDuplicates = if Table.RowCount(CheckMapping)<>Table.RowCount(Table.Distinct(CheckMapping,{"Date","CountryKey"})) then error "Duplicate month-country key" else CheckMapping,
+				 Result = Table.SelectColumns(CheckDuplicates,{"Date","Year","MonthNumber","CountryKey","Region","ImportEUR"})
+				in Result
+

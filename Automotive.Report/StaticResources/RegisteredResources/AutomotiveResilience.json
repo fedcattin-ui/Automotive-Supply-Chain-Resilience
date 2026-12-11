@@ -1,0 +1,24 @@
+{
+  "name": "AutomotiveResilience",
+  "dataColors": [
+    "#2563A6",
+    "#D97732",
+    "#779BC7",
+    "#F1B584",
+    "#536E8C",
+    "#8B99AA"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172D46",
+  "tableAccent": "#2563A6",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#172D46"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#61758D"
+    }
+  }
+}
