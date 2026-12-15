@@ -1,6 +1,11 @@
 table Region
 	lineageTag: 8399d766-c8d8-4213-bf6b-430e1e373d4c
 
+	measure 'Selected Region' =
+			
+			SELECTEDVALUE('Region'[Region], "Multiple or all regions")
+		lineageTag: 29647250-9d3d-4217-86f3-24cd323d180a
+
 	column Region
 		dataType: string
 		lineageTag: 0e3a514c-0d3f-4b97-b8ff-8927574b0d9e
