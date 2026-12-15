@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0044",
   "position": {
     "x": 28,
@@ -19,14 +19,14 @@
               {
                 "textRuns": [
                   {
-                    "value": "Compare recovery times and financial losses across simulated disruption scenarios with and without backup suppliers to assess mitigation strategies."
+                    "value": "In the simulated sample, backup supplier availability is associated with shorter recovery times but higher financial losses, suggesting a potential trade-off between operational resilience and economic efficiency."
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "Observed differences indicate associations rather than causal effects."
+                    "value": "These associations do not imply causation."
                   }
                 ]
               }

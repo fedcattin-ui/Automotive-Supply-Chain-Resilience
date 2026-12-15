@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0013",
   "position": {
     "x": 28,
@@ -19,12 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Geographic matrix and country ranking. Select a partner to filter its trend. Azure Maps requires sign-in in this VM.",
+                    "value": "Geographic matrix and country ranking. Select a partner to filter its trend.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#61758D",
-                      "fontWeight": "normal"
+                      "color": "#61758d"
                     }
                   }
                 ]

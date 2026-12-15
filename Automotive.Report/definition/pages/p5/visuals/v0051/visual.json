@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0051",
   "position": {
     "x": 28.685258964143429,
@@ -138,8 +138,9 @@
                 }
               },
               "queryRef": "Imports.Latest import share",
-              "nativeQueryRef": "Latest import share",
-              "active": true
+              "nativeQueryRef": "Import share (%)",
+              "active": true,
+              "displayName": "Import share (%)"
             }
           ]
         },
@@ -157,7 +158,8 @@
                 }
               },
               "queryRef": "Imports.Median recovery without backup",
-              "nativeQueryRef": "Median recovery without backup"
+              "nativeQueryRef": "Median Recovery without Backup (Days)",
+              "displayName": "Median Recovery without Backup (Days)"
             }
           ]
         }
@@ -215,6 +217,20 @@
                   "Value": "10D"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -239,6 +255,20 @@
                   "Value": "10D"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "55D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
             }
           }
         }
@@ -253,6 +283,55 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "y1AxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Recovery Threshold'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 9,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "1"
           }
         }
       ]

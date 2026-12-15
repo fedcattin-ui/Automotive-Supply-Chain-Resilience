@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0023",
   "position": {
     "x": 28,
@@ -19,12 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Simulated Automotive sample. Frequencies describe this sample, rather than real-world event probabilities.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#61758d"
-                    }
+                    "value": "Analysis of simulated disruptions, financial losses and recovery times."
                   }
                 ]
               }

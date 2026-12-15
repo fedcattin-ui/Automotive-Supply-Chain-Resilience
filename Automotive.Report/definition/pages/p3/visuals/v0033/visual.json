@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0033",
   "position": {
-    "x": 1066,
-    "y": 390,
+    "x": 1002.8985507246377,
+    "y": 389.85507246376812,
     "z": 12000,
-    "height": 350,
-    "width": 346,
+    "height": 350.72463768115944,
+    "width": 408.69565217391306,
     "tabOrder": 12000
   },
   "visual": {
@@ -229,7 +229,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recovery distribution · 30-day bins'"
+                  "Value": "'\tRecovery Time Distribution'"
                 }
               }
             },

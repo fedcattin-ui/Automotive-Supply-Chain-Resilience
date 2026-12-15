@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0019",
   "position": {
     "x": 28.685258964143429,
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selected country · observed annual imports (EUR)'"
+                  "Value": "'Annual Import Trends (EUR)'"
                 }
               }
             },
@@ -284,51 +284,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fe8c64f424d6be640a5a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendar"
-              }
-            },
-            "Property": "Year"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "41b54a242aacf074a4ff",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Imports"
-              }
-            },
-            "Property": "Import YoY"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "48607989a18eb0cf0fe8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Imports"
-              }
-            },
-            "Property": "Import value EUR"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

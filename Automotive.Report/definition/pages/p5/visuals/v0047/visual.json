@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0047",
   "position": {
-    "x": 28,
-    "y": 125,
+    "x": 27.536231884057973,
+    "y": 123.18840579710145,
     "z": 2000,
     "height": 40,
     "width": 1384,
@@ -19,13 +19,14 @@
               {
                 "textRuns": [
                   {
-                    "value": "Prioritize review using observed sourcing exposure and simulated recovery without a backup supplier. Select a region to inspect its partner countries.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#61758D",
-                      "fontWeight": "normal"
-                    }
+                    "value": "Identify sourcing regions requiring further assessment based on import exposure and simulated recovery times."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
                   }
                 ]
               }

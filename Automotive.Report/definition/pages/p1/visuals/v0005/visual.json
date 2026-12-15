@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0005",
   "position": {
     "x": 28,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Imports.Latest imports EUR",
-              "nativeQueryRef": "Latest imports EUR"
+              "nativeQueryRef": "Latest import EUR",
+              "displayName": "Latest import EUR"
             }
           ]
         }
@@ -178,7 +179,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'German parts imports · 2025 (EUR)'"
+                  "Value": "'Total Imports – 2025'"
                 }
               }
             },

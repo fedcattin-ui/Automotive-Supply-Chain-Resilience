@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1d3d6b713732558b82bb",
+  "position": {
+    "x": 27.536231884057973,
+    "y": 608.69565217391312,
+    "z": 14000,
+    "height": 102.89855072463769,
+    "width": 485.50724637681162,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cyber attacks have the longest median recovery time, while port congestion is the most frequent disruption in the simulated sample.",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

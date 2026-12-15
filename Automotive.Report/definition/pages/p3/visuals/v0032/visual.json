@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0032",
   "position": {
-    "x": 582.31075697211156,
-    "y": 390.11952191235059,
+    "x": 531.8840579710145,
+    "y": 389.85507246376812,
     "z": 11000,
     "height": 349.9601593625498,
     "width": 460.39840637450203,
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "Imports.Simulated events",
-              "nativeQueryRef": "Simulated events"
+              "nativeQueryRef": "Number of Disruptions",
+              "displayName": "Number of Disruptions"
             }
           ]
         },
@@ -78,7 +79,8 @@
                 }
               },
               "queryRef": "Imports.Simulated events",
-              "nativeQueryRef": "Simulated events"
+              "nativeQueryRef": "Number of Disruptions",
+              "displayName": "Number of Disruptions"
             }
           ]
         },
@@ -96,8 +98,9 @@
                 }
               },
               "queryRef": "Imports.Simulated events",
-              "nativeQueryRef": "Simulated events",
-              "active": true
+              "nativeQueryRef": "Number of Disruptions",
+              "active": true,
+              "displayName": "Number of Disruptions"
             }
           ]
         },
@@ -293,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sample frequency vs median simulated loss (USD)'"
+                  "Value": "'Disruption Frequency vs. Financial Impact'"
                 }
               }
             },

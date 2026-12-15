@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0043",
   "position": {
     "x": 702,
@@ -291,7 +291,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cause and severity · paired group counts'"
+                  "Value": "'Recovery and Loss by Cause and Severity'"
                 }
               }
             },
@@ -325,93 +325,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "efb6b570bd5d9673f5a2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Disruptions"
-              }
-            },
-            "Property": "disruption_type"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "fce65209a820f3e53905",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Disruptions"
-              }
-            },
-            "Property": "disruption_severity"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3d92db9c86aa1dd01f5f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Imports"
-              }
-            },
-            "Property": "Recovery difference days"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "7bdef2897a060789ec25",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Imports"
-              }
-            },
-            "Property": "Loss difference USD"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "52e7791c59a13a71b5c7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Imports"
-              }
-            },
-            "Property": "Events without backup"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b02515756ef66599dabf",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Imports"
-              }
-            },
-            "Property": "Events with backup"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

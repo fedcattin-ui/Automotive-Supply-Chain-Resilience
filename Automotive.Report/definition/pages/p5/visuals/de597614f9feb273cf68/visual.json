@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "de597614f9feb273cf68",
+  "position": {
+    "x": 743.47826086956525,
+    "y": 136.23188405797103,
+    "z": 10000,
+    "height": 126.08695652173914,
+    "width": 668.11594202898561,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Europe should be a primary focus for sourcing risk assessment, accounting for 87.1% of German automotive parts imports in 2025, with a simulated median recovery time of 73 days without backup suppliers.",
+                    "textStyle": {
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

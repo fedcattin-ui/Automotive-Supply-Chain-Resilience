@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0012",
   "position": {
     "x": 28,
@@ -19,12 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "German Sourcing Map",
+                    "value": "German Automotive Import Analysis",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold",
                       "fontSize": "25pt",
-                      "color": "#172D46",
-                      "fontWeight": "bold"
+                      "color": "#0e1a77"
                     }
                   }
                 ]

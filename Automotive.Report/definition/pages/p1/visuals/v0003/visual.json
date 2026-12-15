@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0003",
   "position": {
     "x": 28.685258964143429,
@@ -19,13 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which sourcing regions deserve a closer review of alternative supplier availability?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#61758D",
-                      "fontWeight": "normal"
-                    }
+                    "value": "German automotive sourcing trends and import concentration"
                   }
                 ]
               }

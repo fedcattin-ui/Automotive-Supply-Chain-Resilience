@@ -5,6 +5,64 @@
   "displayOption": "FitToPage",
   "height": 800,
   "width": 1440,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "27afa157bba2d719bdd8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Region"
+              }
+            },
+            "Property": "Region"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "r",
+              "Entity": "Region",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "r"
+                          }
+                        },
+                        "Property": "Region"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Asia-Pacific'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
   "pageBinding": {
     "name": "RegionalDetail",
     "type": "Drillthrough",
@@ -12,6 +70,22 @@
       {
         "name": "Region",
         "boundFilter": "regionalDrillthrough"
+      },
+      {
+        "name": "f168f4f1bde0eeaa9e90",
+        "boundFilter": "27afa157bba2d719bdd8",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Region"
+              }
+            },
+            "Property": "Region"
+          }
+        }
       }
     ]
   },

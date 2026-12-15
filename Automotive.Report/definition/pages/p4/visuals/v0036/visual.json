@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0036",
   "position": {
     "x": 28,
@@ -19,12 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Compare associations within cause, severity and tier. Difference = median without backup − median with backup; blank if either group is absent.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#61758d"
-                    }
+                    "value": "Comparison of recovery times and financial losses with and without backup suppliers."
                   }
                 ]
               }

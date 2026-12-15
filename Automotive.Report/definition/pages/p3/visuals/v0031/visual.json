@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0031",
   "position": {
-    "x": 28,
-    "y": 390,
+    "x": 27.536231884057973,
+    "y": 389.85507246376812,
     "z": 10000,
-    "height": 350,
-    "width": 540,
+    "height": 218.84057971014494,
+    "width": 485.50724637681162,
     "tabOrder": 10000
   },
   "visual": {
@@ -46,8 +46,9 @@
                 }
               },
               "queryRef": "Disruptions.disruption_type",
-              "nativeQueryRef": "disruption_type",
-              "active": true
+              "nativeQueryRef": "Disruption Cause",
+              "active": true,
+              "displayName": "Disruption Cause"
             }
           ]
         },
@@ -252,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cause × tier · median recovery days'"
+                  "Value": "'Recovery Time by Cause and Tier'"
                 }
               }
             },

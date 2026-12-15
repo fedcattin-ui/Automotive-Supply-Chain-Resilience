@@ -2,7 +2,7 @@
   "version": "4.0",
   "datasetReference": {
     "byPath": {
-      "path": "../Automotive.SemanticModel"
+      "path": "../Automotive_Supply_Chain_Resilience (nuovo).SemanticModel"
     }
   }
 }

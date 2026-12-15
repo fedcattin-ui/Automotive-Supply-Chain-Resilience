@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0035",
   "position": {
     "x": 28,
@@ -19,12 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mitigation & Recovery",
+                    "value": "Performance Comparison by Backup Supplier Availability",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontFamily": "Segoe UI",
                       "fontSize": "25pt",
-                      "color": "#172d46"
+                      "color": "#0e1a77"
                     }
                   }
                 ]

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0002",
   "position": {
-    "x": 28.685258964143429,
-    "y": 77.450199203187253,
+    "x": 28.8659793814433,
+    "y": 77.319587628865975,
     "z": 1000,
-    "height": 45.896414342629484,
-    "width": 560.79681274900406,
+    "height": 45.876288659793815,
+    "width": 743.29896907216494,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,12 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Executive Overview",
+                    "value": "German Automotive Imports – Overview",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "25pt",
-                      "color": "#172d46"
+                      "fontSize": "28pt",
+                      "color": "#414fb1"
                     }
                   }
                 ]
